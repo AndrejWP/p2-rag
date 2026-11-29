@@ -1,15 +1,27 @@
 Docker smoke — GitHub Actions
-https://github.com/AndrejWP/p2-rag/actions/runs/46293459329
-Коммит: 1f66f7e960d351611a3f0d79802563b49e5aaa94
+https://github.com/AndrejWP/p2-rag/actions/runs/46297835170
+Коммит: fcbadb3a2cc23007cdcc043f71c5fb73843ea7cb
 Попытка: 1
 Результат: success
 
 $ docker ps
-CONTAINER ID   IMAGE                                   COMMAND                  CREATED          STATUS                    PORTS      NAMES
-e001eb1e7ecf   pgvector/pgvector:0.8.2-pg17-bookworm   "docker-entrypoint.s…"   36 seconds ago   Up 32 seconds (healthy)   5432/tcp   p2-rag-db-1
+CONTAINER ID   IMAGE                                   COMMAND                  CREATED              STATUS                            PORTS                      NAMES
+92023a4eaf4c   ghcr.io/ggml-org/llama.cpp:server       "/app/llama-server -…"   4 seconds ago        Up 2 seconds (health: starting)   127.0.0.1:8081->8080/tcp   p2-rag-llm-1
+bc805cac9edf   pgvector/pgvector:0.8.2-pg17-bookworm   "docker-entrypoint.s…"   About a minute ago   Up About a minute (healthy)       5432/tcp                   p2-rag-db-1
 
-Версии из вывода docker compose run --rm -T rag inspect
+Версии из docker compose run --rm -T rag inspect
 "postgres": "17.10 (Debian 17.10-1.pgdg12+1)"
 "pgvector": "0.8.2"
 
 Проверка Docker завершилась: 7 документов, 20 фрагментов, повторная загрузка и оба индекса.
+
+GET /health сервиса генерации: {"status":"ok"}
+
+Q01: Сотрудник подаёт заявку на ежегодный отпуск за 14 календарных дней до первого дня отпуска.
+Q05: Если после замены телефона больше недоступно приложение одноразовых кодов, оформите заявку IT-042 в службе поддержки.
+Q12: Оборудование выдаётся под подпись сотрудника в акте приёма-передачи. Рабочий ноутбук и блок питания сдают на стойке ИТ в последний рабочий день.
+Q13: Сумма казначейской выплаты свыше 250 000 рублей требует подтверждения второго согласующего.
+Q14: В доступных документах не найден ответ на этот вопрос.
+Q15: В доступных документах не найден ответ на этот вопрос.
+
+Точное совпадение всех источников: 11 из 13.
