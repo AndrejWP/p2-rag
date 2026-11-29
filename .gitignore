@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.models/
+.env
+.DS_Store
+results/docker/

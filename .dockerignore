@@ -1,0 +1,9 @@
+.git
+.venv
+.models
+.env
+**/__pycache__
+*.drawio
+*.png
+*.md
+results/

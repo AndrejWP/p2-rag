@@ -1,0 +1,20 @@
+Проверка HNSW и GIN. На маленьком корпусе seq scan отключён в сеансе для демонстрации.
+SET
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Limit
+   InitPlan 1
+     ->  Index Scan using chunks_pkey on chunks chunks_1
+           Index Cond: (chunk_id = 'HR-007:p01:01'::text)
+   ->  Index Scan using chunks_embedding_hnsw on chunks
+         Order By: (embedding <=> (InitPlan 1).col1)
+(6 rows)
+
+                     QUERY PLAN                     
+----------------------------------------------------
+ Bitmap Heap Scan on chunks
+   Recheck Cond: (fts @@ '''отпуск'''::tsquery)
+   ->  Bitmap Index Scan on chunks_fts_gin
+         Index Cond: (fts @@ '''отпуск'''::tsquery)
+(4 rows)
+

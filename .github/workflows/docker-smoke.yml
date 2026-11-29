@@ -1,0 +1,21 @@
+name: Docker smoke
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Запустить стенд и проверить результаты
+        run: bash scripts/check-docker.sh
+      - name: Сохранить вывод контейнеров и метрики
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-evidence
+          path: results/docker/

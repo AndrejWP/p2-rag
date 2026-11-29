@@ -1,0 +1,51 @@
+[
+  {
+    "doc_id": "HR-007",
+    "filename": "hr-007-otpusk.pdf",
+    "title": "Ежегодный отпуск и дни отдыха",
+    "revision": 2,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "FIN-031",
+    "filename": "fin-031-komandirovka.pdf",
+    "title": "Командировочные расходы",
+    "revision": 3,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "IT-042",
+    "filename": "it-042-dostup.docx",
+    "title": "Восстановление корпоративного доступа",
+    "revision": 5,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "IT-017",
+    "filename": "it-017-network.docx",
+    "title": "Подключение к корпоративной сети",
+    "revision": 1,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "OPS-110",
+    "filename": "ops-110-oborudovanie.pdf",
+    "title": "Выдача и возврат оборудования",
+    "revision": 4,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "HR-052",
+    "filename": "hr-052-remote.docx",
+    "title": "Оформление удалённого рабочего дня",
+    "revision": 2,
+    "scope": "staff"
+  },
+  {
+    "doc_id": "FIN-900",
+    "filename": "fin-900-kazna.pdf",
+    "title": "Подтверждение казначейских выплат",
+    "revision": 2,
+    "scope": "finance"
+  }
+]

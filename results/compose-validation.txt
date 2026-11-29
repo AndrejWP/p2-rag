@@ -1,0 +1,11 @@
+$ docker compose version
+Docker Compose version v2.39.4
+
+$ docker compose config --quiet
+Код выхода 0.
+
+$ docker ps
+permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: dial unix /var/run/docker.sock: socket: operation not permitted
+
+Запуск Docker Engine в среде проверки также завершился ошибкой создания Unix-сокета.
+Полный прогон приложения выполнен с отдельным PostgreSQL 17.12 и pgvector 0.8.0.

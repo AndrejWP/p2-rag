@@ -1,0 +1,60 @@
+{
+  "first_ingest": {
+    "loaded": 7,
+    "unchanged": 0,
+    "removed": 0,
+    "documents": 7,
+    "chunks": 20,
+    "staff_chunks": 18
+  },
+  "same_snapshot": {
+    "loaded": 0,
+    "unchanged": 7,
+    "removed": 0,
+    "documents": 7,
+    "chunks": 20,
+    "staff_chunks": 18
+  },
+  "database": {
+    "postgres": "17.12 (Debian 17.12-0+deb13u1)",
+    "pgvector": "0.8.0",
+    "counts": {
+      "documents": 7,
+      "chunks": 20,
+      "staff_chunks": 18
+    },
+    "indexes": [
+      "chunks_doc_idx",
+      "chunks_embedding_hnsw",
+      "chunks_fts_gin",
+      "chunks_pkey"
+    ]
+  },
+  "changed_snapshot": {
+    "loaded": 1,
+    "unchanged": 5,
+    "removed": 1,
+    "documents": 6,
+    "chunks": 17,
+    "staff_chunks": 15
+  },
+  "restored_snapshot": {
+    "loaded": 2,
+    "unchanged": 5,
+    "removed": 0,
+    "documents": 7,
+    "chunks": 20,
+    "staff_chunks": 18
+  },
+  "changed_snapshot_check": {
+    "revision": 3,
+    "new_value_present": true,
+    "old_value_present": false,
+    "removed_doc_chunks": 0
+  },
+  "rollback_check": {
+    "uncommitted_new_text_chunks": 0,
+    "documents": 7,
+    "chunks": 20
+  }
+}
