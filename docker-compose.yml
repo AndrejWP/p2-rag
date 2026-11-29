@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: rag
       POSTGRES_USER: rag
-      POSTGRES_PASSWORD: rag-local-demo
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:?Run bash scripts/check-docker.sh first}
       POSTGRES_INITDB_ARGS: --encoding=UTF8
     volumes:
       - pg_data:/var/lib/postgresql/data
@@ -21,10 +21,13 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://rag:rag-local-demo@db:5432/rag
+      PGHOST: db
+      PGDATABASE: rag
+      PGUSER: rag
+      PGPASSWORD: ${RAG_DB_PASSWORD:?Run bash scripts/check-docker.sh first}
       E5_MODEL_DIR: /models/e5
       RAG_LLM_URL: ${RAG_LLM_URL:-}
-      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-qwen2.5-1.5b-instruct}
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-qwen2.5-3b-instruct}
     volumes:
       - model_cache:/models/e5
 
@@ -33,9 +36,9 @@ services:
     image: ghcr.io/ggml-org/llama.cpp:server@sha256:d69b6baeb6a14f7a40a87154ab98dd76bf043656321c533121d6bd6e9f515cf3
     command:
       - --model
-      - /models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+      - /models/qwen2.5-3b-instruct-q4_k_m.gguf
       - --alias
-      - qwen2.5-1.5b-instruct
+      - qwen2.5-3b-instruct
       - --host
       - 0.0.0.0
       - --port
