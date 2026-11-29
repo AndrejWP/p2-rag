@@ -65,7 +65,10 @@ if [[ "${1:-}" == "--generation" ]]; then
     fi
 
     docker compose --profile generation up -d llm
-    curl -fsS --max-time 3 --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8081/health
+    if ! curl -fsS --max-time 3 --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:8081/health; then
+        docker compose --profile generation logs --tail 80 llm
+        exit 1
+    fi
     printf '\n'
     docker compose --profile generation ps | tee results/docker/compose-ps.txt
     docker ps | tee results/docker/docker-ps.txt
