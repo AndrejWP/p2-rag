@@ -1,0 +1,15 @@
+Docker smoke — GitHub Actions
+https://github.com/AndrejWP/p2-rag/actions/runs/46293459329
+Коммит: 1f66f7e960d351611a3f0d79802563b49e5aaa94
+Попытка: 1
+Результат: success
+
+$ docker ps
+CONTAINER ID   IMAGE                                   COMMAND                  CREATED          STATUS                    PORTS      NAMES
+e001eb1e7ecf   pgvector/pgvector:0.8.2-pg17-bookworm   "docker-entrypoint.s…"   36 seconds ago   Up 32 seconds (healthy)   5432/tcp   p2-rag-db-1
+
+Версии из вывода docker compose run --rm -T rag inspect
+"postgres": "17.10 (Debian 17.10-1.pgdg12+1)"
+"pgvector": "0.8.2"
+
+Проверка Docker завершилась: 7 документов, 20 фрагментов, повторная загрузка и оба индекса.
