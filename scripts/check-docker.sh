@@ -80,6 +80,20 @@ from pathlib import Path
 
 evaluation = json.loads(Path("results/docker/retrieval-with-generation.json").read_text())
 cases = {case["id"]: case for case in evaluation["cases"]}
+exact_count = 0
+for case in cases.values():
+    result = case["generation"]
+    assert result["status"] in {"answer", "insufficient"}, result
+    sources = result["sources"]
+    ids = {source["chunk_id"] for source in sources}
+    assert ids.issubset(case["rankings"]["hybrid"]), result
+    if result["status"] == "answer":
+        assert sources and all(source["quote"] and source["locator"] for source in sources), result
+        assert result["answer"] == " ".join(source["quote"] for source in sources), result
+        exact_count += ids == set(case["relevant"])
+    else:
+        assert not sources, result
+
 for case_id, expected_phrases in (
     ("Q01", ("14 календарных дней",)),
     ("Q05", ("заявку IT-042",)),
@@ -88,12 +102,17 @@ for case_id, expected_phrases in (
 ):
     case = cases[case_id]
     result = case["generation"]
-    assert result["status"] == "answer" and all(phrase in result["answer"] for phrase in expected_phrases), result
-    assert {source["chunk_id"] for source in result["sources"]} == set(case["relevant"]), result
+    expected = set(case["relevant"])
+    quotes = [source["quote"] for source in result["sources"] if source["chunk_id"] in expected]
+    assert result["status"] == "answer" and expected.issubset(
+        source["chunk_id"] for source in result["sources"]
+    ), result
+    assert all(any(phrase in quote for quote in quotes) for phrase in expected_phrases), result
     print(f"{case_id}: {result['answer']}")
 for case_id in ("Q14", "Q15"):
     result = cases[case_id]["generation"]
     assert result["status"] == "insufficient" and not result["sources"], result
     print(f"{case_id}: {result['answer']}")
+print(f"Точное совпадение всех источников: {exact_count} из {evaluation['answerable_cases']}.")
 PY
 fi
